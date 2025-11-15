@@ -1,0 +1,11 @@
+<h2>Novo Post</h2>
+<% if (typeof error !== 'undefined') { %>
+  <p style="color:red"><%= error %></p>
+<% } %>
+<form action="/posts" method="POST">
+  <label>Title: <input name="title" value="<%= form ? form.title : '' %>" required></label>
+  <label>Author: <input name="author" value="<%= form ? form.author : '' %>" required></label>
+  <label>Content: <textarea name="content" required><%= form ? form.content : '' %></textarea></label>
+  <label>Published: <input type="checkbox" name="published" value="true" <%= (form && form.published) ? 'checked': '' %>></label>
+  <button type="submit">Criar</button>
+</form>

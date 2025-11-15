@@ -1,0 +1,12 @@
+<a href="/posts/new">Novo Post</a>
+<ul>
+  <% posts.forEach(post => { %>
+    <li>
+      <a href="/posts/<%= post._id %>"><%= post.title %></a> — <%= post.author %>
+      <a href="/posts/<%= post._id %>/edit">editar</a>
+      <form action="/posts/<%= post._id %>?_method=DELETE" method="POST" style="display:inline">
+        <button type="submit">apagar</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
